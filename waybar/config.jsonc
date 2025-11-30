@@ -1,0 +1,328 @@
+{
+  "reload_style_on_change": true,
+  "layer": "top",
+  "position": "top",
+  "spacing": 0,
+  "height": 26,
+  "modules-left": [
+    "custom/omarchy",
+    "hyprland/workspaces"
+  ],
+  "modules-center": [
+    "clock",
+    "custom/update",
+    "custom/screenrecording-indicator"
+  ],
+  "modules-right": [
+    "group/tray-expander",
+    "mpris",
+    "idle_inhibitor",
+    "bluetooth",
+    "network",
+    "pulseaudio",
+    "backlight",
+    "cpu",
+    "custom/gpu",
+    "memory",
+    "disk",
+    "temperature",
+    "battery"
+  ],
+
+  "hyprland/workspaces": {
+    "on-click": "activate",
+    "format": "{icon}",
+    "format-icons": {
+      "default": "",
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "7": "7",
+      "8": "8",
+      "9": "9",
+      "10": "0",
+      "active": "󱓻",
+      "urgent": "󰀨"
+    },
+    "persistent-workspaces": {
+      "1": [],
+      "2": [],
+      "3": [],
+      "4": [],
+      "5": []
+    },
+    "sort-by-number": true
+  },
+
+  "hyprland/window": {
+    "format": "{title}",
+    "max-length": 40,
+    "separate-outputs": true,
+    "rewrite": {
+      "(.*) — Mozilla Firefox": "󰈹 $1",
+      "(.*) - Visual Studio Code": "󰨞 $1",
+      "(.*) - Chromium": " $1",
+      "(.*)": "$1"
+    }
+  },
+
+  "custom/omarchy": {
+    "format": "<span font='omarchy'>\ue900</span>",
+    "on-click": "omarchy-menu",
+    "on-click-right": "xdg-terminal-exec",
+    "tooltip-format": "Omarchy Menu\n\nSuper + Alt + Space"
+  },
+
+  "custom/update": {
+    "format": "",
+    "exec": "omarchy-update-available",
+    "on-click": "omarchy-launch-floating-terminal-with-presentation omarchy-update",
+    "tooltip-format": "Omarchy update available",
+    "signal": 7,
+    "interval": 21600
+  },
+
+  "custom/weather": {
+    "format": "{}",
+    "exec": "curl -s 'wttr.in/?format=%c%t' 2>/dev/null | tr -d '+'",
+    "interval": 1800,
+    "tooltip-format": "Click for detailed forecast",
+    "on-click": "xdg-open 'https://wttr.in'"
+  },
+
+  "clock": {
+    "format": "{:L%A %H:%M}",
+    "format-alt": "{:L%d %B W%V %Y}",
+    "tooltip-format": "<tt><small>{calendar}</small></tt>",
+    "calendar": {
+      "mode": "year",
+      "mode-mon-col": 3,
+      "weeks-pos": "right",
+      "on-scroll": 1,
+      "format": {
+        "months": "<span color='#ffead3'><b>{}</b></span>",
+        "days": "<span color='#ecc6d9'><b>{}</b></span>",
+        "weeks": "<span color='#99ffdd'><b>W{}</b></span>",
+        "weekdays": "<span color='#ffcc66'><b>{}</b></span>",
+        "today": "<span color='#ff6699'><b><u>{}</u></b></span>"
+      }
+    },
+    "actions": {
+      "on-click-right": "mode",
+      "on-scroll-up": "shift_up",
+      "on-scroll-down": "shift_down"
+    },
+    "on-click-middle": "omarchy-launch-floating-terminal-with-presentation omarchy-tz-select"
+  },
+
+  "cpu": {
+    "interval": 3,
+    "format": "󰍛",
+    "format-alt": "󰍛 {usage}%",
+    "tooltip-format": "CPU: {usage}%\nLoad: {load}",
+    "on-click-right": "omarchy-launch-or-focus-tui btop",
+    "states": {
+      "warning": 70,
+      "critical": 90
+    }
+  },
+
+  "custom/gpu": {
+    "interval": 5,
+    "exec": "~/.config/waybar/scripts/gpu-usage.sh",
+    "format": "󰢮",
+    "format-alt": "󰢮 {}%",
+    "tooltip-format": "GPU Usage: {}%",
+    "on-click-right": "omarchy-launch-or-focus-tui btop",
+    "exec-if": "test -f ~/.config/waybar/scripts/gpu-usage.sh"
+  },
+
+  "memory": {
+    "interval": 10,
+    "format": "󰘚",
+    "format-alt": "󰘚 {percentage}%",
+    "tooltip-format": "RAM: {used:0.1f}G / {total:0.1f}G ({percentage}%)\nSwap: {swapUsed:0.1f}G / {swapTotal:0.1f}G ({swapPercentage}%)",
+    "on-click-right": "omarchy-launch-or-focus-tui btop",
+    "states": {
+      "warning": 70,
+      "critical": 90
+    }
+  },
+
+  "disk": {
+    "interval": 60,
+    "format": "󰋊",
+    "format-alt": "󰋊 {percentage_used}%",
+    "tooltip-format": "Disk: {used} / {total} ({percentage_used}%)\nPath: {path}",
+    "path": "/",
+    "on-click-right": "omarchy-launch-or-focus-tui btop",
+    "states": {
+      "warning": 80,
+      "critical": 95
+    }
+  },
+
+  "temperature": {
+    "interval": 5,
+    "format": "",
+    "format-alt": " {temperatureC}°C",
+    "format-icons": ["", "", "", "", ""],
+    "tooltip-format": "Temperature: {temperatureC}°C / {temperatureF}°F",
+    "critical-threshold": 85,
+    "warning-threshold": 70
+  },
+
+  "network": {
+    "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+    "format": "{icon}",
+    "format-wifi": "{icon}",
+    "format-ethernet": "󰀂",
+    "format-disconnected": "󰤮",
+    "format-linked": "󰈀",
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{frequency} GHz\n󰇚 {bandwidthDownBytes}  󰕒 {bandwidthUpBytes}\nIP: {ipaddr}/{cidr}",
+    "tooltip-format-ethernet": "󰇚 {bandwidthDownBytes}  󰕒 {bandwidthUpBytes}\nIP: {ipaddr}/{cidr}",
+    "tooltip-format-disconnected": "Disconnected",
+    "interval": 3,
+    "spacing": 1,
+    "on-click": "omarchy-launch-wifi",
+    "on-click-right": "nm-connection-editor"
+  },
+
+  "battery": {
+    "format": "{icon}",
+    "format-discharging": "{icon}",
+    "format-charging": "󰂄 {capacity}%",
+    "format-plugged": " {capacity}%",
+    "format-icons": {
+      "charging": ["󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"],
+      "default": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
+    },
+    "format-full": "󰂅",
+    "format-time": "{H}h {M}m",
+    "tooltip-format-discharging": "{power:.1f}W ↓ {capacity}%\n{timeTo}",
+    "tooltip-format-charging": "{power:.1f}W ↑ {capacity}%\n{timeTo}",
+    "tooltip-format-full": "Fully charged",
+    "interval": 5,
+    "on-click": "omarchy-menu power",
+    "states": {
+      "good": 80,
+      "warning": 20,
+      "critical": 10
+    }
+  },
+
+  "backlight": {
+    "format": "{icon}",
+    "format-alt": "{icon} {percent}%",
+    "format-icons": ["󰃞", "󰃟", "󰃠"],
+    "tooltip-format": "Brightness: {percent}%",
+    "on-scroll-up": "brightnessctl set +5%",
+    "on-scroll-down": "brightnessctl set 5%-",
+    "on-click-right": "brightnessctl set 50%"
+  },
+
+  "bluetooth": {
+    "format": "󰂯",
+    "format-disabled": "󰂲",
+    "format-off": "󰂲",
+    "format-connected": "󰂱",
+    "format-connected-battery": "󰂱",
+    "format-no-controller": "",
+    "tooltip-format": "{controller_alias}\nDevices: {num_connections}",
+    "tooltip-format-connected": "{controller_alias}\n\n{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}",
+    "tooltip-format-enumerate-connected-battery": "{device_alias} ({device_battery_percentage}%)",
+    "on-click": "omarchy-launch-bluetooth",
+    "on-click-right": "blueman-manager"
+  },
+
+  "pulseaudio": {
+    "format": "{icon}",
+    "format-alt": "{icon} {volume}%",
+    "on-click": "omarchy-launch-or-focus-tui wiremix",
+    "on-click-right": "pamixer -t",
+    "on-click-middle": "pavucontrol",
+    "on-scroll-up": "pamixer -i 5",
+    "on-scroll-down": "pamixer -d 5",
+    "tooltip-format": "{desc}\nVolume: {volume}%",
+    "scroll-step": 5,
+    "format-muted": "󰝟",
+    "format-icons": {
+      "default": ["󰕿", "󰖀", "󰕾"],
+      "headphone": "󰋋",
+      "speaker": "󰓃",
+      "hdmi": "󰡁",
+      "headset": "󰋎",
+      "hands-free": "󰋎",
+      "portable": "󰄝",
+      "car": "󰄋"
+    }
+  },
+
+  "mpris": {
+    "format": "{player_icon} {dynamic}",
+    "format-paused": "{player_icon} <i>{dynamic}</i>",
+    "format-stopped": "",
+    "dynamic-order": ["title", "artist"],
+    "dynamic-len": 30,
+    "player-icons": {
+      "default": "▶",
+      "firefox": "󰈹",
+      "chromium": "",
+      "spotify": "󰓇",
+      "vlc": "󰕼",
+      "mpv": ""
+    },
+    "status-icons": {
+      "paused": "⏸",
+      "playing": "▶",
+      "stopped": "⏹"
+    },
+    "tooltip-format": "{player}: {title} - {artist}\n{album}\n{position}/{length}",
+    "on-click": "playerctl play-pause",
+    "on-click-right": "playerctl next",
+    "on-click-middle": "playerctl previous",
+    "on-scroll-up": "playerctl volume 0.05+",
+    "on-scroll-down": "playerctl volume 0.05-"
+  },
+
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated": "󰅶",
+      "deactivated": "󰾪"
+    },
+    "tooltip-format-activated": "Idle inhibitor: ON\nScreen will not sleep",
+    "tooltip-format-deactivated": "Idle inhibitor: OFF\nNormal power saving"
+  },
+
+  "group/tray-expander": {
+    "orientation": "inherit",
+    "drawer": {
+      "transition-duration": 600,
+      "children-class": "tray-group-item"
+    },
+    "modules": ["custom/expand-icon", "tray"]
+  },
+
+  "custom/expand-icon": {
+    "format": "",
+    "tooltip": false
+  },
+
+  "custom/screenrecording-indicator": {
+    "on-click": "omarchy-cmd-screenrecord",
+    "exec": "$OMARCHY_PATH/default/waybar/indicators/screen-recording.sh",
+    "signal": 8,
+    "return-type": "json"
+  },
+
+  "tray": {
+    "icon-size": 14,
+    "spacing": 12,
+    "show-passive-items": true
+  }
+}
